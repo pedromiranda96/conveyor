@@ -1,6 +1,6 @@
 # Conveyor
 
-Conveyor is an agent workflow for producing pitch-ready institutional sites: brief → design → implement → review. This repository is the `conveyor` CLI, which installs the workflow's skills and `.conveyor/` folder into a web project and keeps them up to date.
+Conveyor is an agent workflow for producing institutional sites, from sales pitch to client delivery: brief → build → review. This repository is the `conveyor` CLI, which installs the workflow's skills and `.conveyor/` folder into a web project and keeps them up to date.
 
 ## Access
 
@@ -34,12 +34,23 @@ Replaces the managed files with the CLI's current copies and deletes managed fil
 
 Restores the project to `conveyor/baseline`: brand files, references, generated artifacts, and site changes are all removed. The reset is a new commit, so earlier work stays in git history. It asks for confirmation (`--yes` skips it) and reinstalls dependencies if they changed (`--no-install` skips that). The files restored are the ones from `init`; run `sync` afterwards to get the latest skills.
 
+## Workflow
+
+1. `conveyor-brief` turns business information into a page plan with final copy.
+2. `conveyor-build` builds the site and checks it in a browser. On a first build it stops once, for your OK on the hero.
+3. `conveyor-review` inspects the finished site in a fresh context and reports findings, which `conveyor-build` can then fix.
+
+`conveyor-design` is optional: it documents a design system for sites with several pages or a complex brand.
+
+A `pitch` is a demo to win a client: short brief, placeholders allowed, no formal review. A `delivery` is a sold project: you approve the copy before the build, and the review covers the delivery checklist. Say which one you want in the request.
+
 ## Managed files
 
 Everything in [`template/`](template/) is copied into projects at the same path:
 
-- `.agents/skills/`: the `conveyor-brief`, `conveyor-design`, `conveyor-implement`, and `conveyor-review` skills, plus `frontend-design`, vendored from [anthropics/skills](https://github.com/anthropics/skills) under its Apache 2.0 license.
+- `.agents/skills/`: the `conveyor-brief`, `conveyor-build`, `conveyor-review`, and `conveyor-design` skills, plus `frontend-design`, vendored from [anthropics/skills](https://github.com/anthropics/skills) under its Apache 2.0 license.
 - `.conveyor/workflow.md`: shared rules every skill reads.
+- `.conveyor/delivery.md`: the checklist for sites going to a client, used by build and review.
 - `.conveyor/brand/README.md` and `.conveyor/references/README.md`: instructions for supplying brand files and design references.
 
 ## Development

@@ -1,4 +1,4 @@
 interface:
   display_name: "Conveyor Design"
-  short_description: "Define a visual system from the brief and references"
-  default_prompt: "Use $conveyor-design to create or revise the HTML design system from this project's brief and reference images."
+  short_description: "Optional design system for larger sites"
+  default_prompt: "Use $conveyor-design to document a design system for this multi-page site, or to explore visual directions before any code."

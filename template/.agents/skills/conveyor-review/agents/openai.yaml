@@ -1,4 +1,4 @@
 interface:
   display_name: "Conveyor Review"
-  short_description: "Independently check a site and record review findings"
-  default_prompt: "Use $conveyor-review to independently review this project against its brief and design system, recording findings and coverage."
+  short_description: "Independently check the site before handover"
+  default_prompt: "Use $conveyor-review to independently review this site against its brief, brand, and references, and record the findings."

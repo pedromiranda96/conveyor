@@ -1,0 +1,4 @@
+interface:
+  display_name: "Conveyor Build"
+  short_description: "Build, change, or fix the site and check it"
+  default_prompt: "Use $conveyor-build to build the site from this project's brief, or to make the change I request, and check the result in a browser."

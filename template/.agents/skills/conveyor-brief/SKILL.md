@@ -1,29 +1,58 @@
 ---
 name: conveyor-brief
-description: Create or revise Conveyor's business and website brief from supplied information. Use for project intake, content planning, or changes to audience, services, goals, and content requirements.
+description: Create or revise a Conveyor website brief with business facts, page plan, and final copy. Use to start a site from business information, to change its content, services, audience, or sections before building, or to turn a pitch into a delivery project.
 ---
 
 # Conveyor Brief
 
-Turn business information into `.conveyor/generated/brief.md`, useful to an agent with no conversation history. Own business requirements and content structure, not visual design or implementation.
+Write `.conveyor/generated/brief.md`: what the business is, what the page says, and in what order. Someone with no access to this conversation should be able to build the site from it. Visual design is decided in `conveyor-build`.
 
-Read the project's `.conveyor/workflow.md` and [brief contract](references/brief-contract.md). Resolve the project root from its repository/project files and follow its `AGENTS.md`.
+Read `.conveyor/workflow.md`, the existing brief if there is one, and the files in `.conveyor/brand/`. Follow the [template](references/brief-template.md).
 
-## Intake and decisions
+## Gather
 
-Read an existing brief before drafting. Accept information supplied by the user or another agent, but preserve provenance and uncertainties rather than treating an agent's assertions as verified facts. Reuse established language, audience, and business decisions unless the request changes them.
+Work from what the user supplied, and record where each fact came from. Information another agent passed along is unverified until the user confirms it.
 
-Discover supplied materials in `.conveyor/brand/`, including optional `brand.md` or existing guides. Record actual canonical paths, logo variants, fonts, photos, explicit usage rules, and consequential gaps. Inspect relevant visuals; do not infer official colors from a logo without labeling that inference as a proposal. An incomplete or absent brand package does not block a useful brief. Keep this inventory separate from inspiration in `.conveyor/references/` and media selected/generated later. Do not reorganize or overwrite supplied originals.
+Ask only what blocks a useful brief: who the business is, contradictory information, or where the main action leads. Send those questions together. Everything else becomes an open question in the brief while you keep writing.
 
-Identify the audience, primary visitor action, business offer, credible supporting information, and content needed to make that action understandable. Record content requirements independently of pages or routes; implementation determines and evolves site structure. Preserve explicit user constraints, but do not require a page-count decision during intake. Do not force an unrelated template's sections onto the business.
-Draft with labeled assumptions. Ask only about consequential gaps, such as an unclear business identity, contradictory service information, or an unknown destination for the primary contact action. Make useful independent progress while answers are pending. Optional missing details become open questions, not a mandatory intake questionnaire.
+## Plan the page
 
-Do not research the business unless the user requests research. A business name, URL, or Instagram handle alone is not that request. When research is requested, use available tools, cite the actual sources and access date, and report access limitations or conflicting information. Do not infer private profile content from snippets or manufacture facts when a source is inaccessible.
+Default to one page. Plan several only when the user asks or the content clearly needs them, such as services with substantial content of their own. Say which you chose and why.
 
-Write proposed copy when useful for a pitch, clearly distinguished from facts. Never invent testimonials, achievements, credentials, opening hours, addresses, prices, or contact information. Use an explicit unresolved value where factual content is missing. Missing imagery follows the shared asset-choice policy; asset sourcing is not implied by permission to research facts.
+Choose one primary action and its exact destination: the full WhatsApp number, the form, the address. Then order the sections by what a visitor needs to know before taking it.
 
-## Write or revise
+Each section needs a job and real content. Leave out testimonials, numbers, team, or FAQ when there is no material for them; sites usually having them is not a reason.
 
-Write the contract's sections at `.conveyor/generated/brief.md`; increment the brief revision only when its content materially changes. Keep accepted information and stable section IDs. For a revision, record what changed and which content/design decisions are affected without automatically regenerating downstream artifacts.
+Section IDs are stable. Keep them across revisions, because the build and review documents refer to them.
 
-Check that every planned section serves the audience or primary action, factual claims have provenance, and consequential unknowns are explicit. Finish with the artifact link, the material decisions made, and any answers still needed. Do not invoke design or implementation unless requested.
+## Write the copy
+
+Write final text in the site's language, ready to publish, not notes about what the text should say.
+
+- **Swap test:** put a competitor's name in the paragraph. If it is still true, it is not done. The exact service, the neighborhood, how an appointment works, or who does the work usually supplies what is missing.
+- **Clear before clever:** the main heading says what the business does.
+- **Facts over adjectives:** "best in the region" needs proof, and a concrete fact is stronger anyway. Tie each benefit to a fact.
+- **No filler:** cut stock phrases ("excellence in every detail", "your satisfaction is our priority"), strings of three adjectives, and "not just X, but Y".
+- **Calls to action** name the action and channel: "Book on WhatsApp", not "Learn more".
+- **Title and description:** the title is about 50–60 characters with the service and place; the meta description is about 140–160 and factual.
+
+Use the words the business and its customers use, and match the voice of its existing materials.
+
+When a fact is missing, write around it. If the text cannot work without it, use `[[MISSING: what]]` and list it under open questions.
+
+Health, law, finance, and similar professions often have advertising rules. Keep that copy informative, promise no results, and add a check by the responsible professional to the open questions.
+
+## Show it
+
+Save the file, then show the user the section order and the copy itself, short enough to read in the chat. Include the mode, assumptions that matter, and open questions. If references, a palette, or photos are missing, ask about them here too, so the build can start without another round.
+
+- **Delivery:** ask for approval. Set `copy_approved: true` once the user gives it; building starts after that.
+- **Pitch:** invite corrections, but this is not a gate. If the request also covers building, continue.
+
+## Revise
+
+Change what the request affects and keep the rest. Text the user dictated counts as approved. If you substantially rewrite approved copy yourself, set `copy_approved: false` and show the new text.
+
+For a move from pitch to delivery, set `mode: delivery` and `copy_approved: false`. Go through the unconfirmed facts, `[[MISSING]]` markers, and placeholders in `brief.md` and `build.md`, and ask the user for them in one list. Start from the copy on the site, which the client has already seen.
+
+If a site already exists, say which sections no longer match the brief so the user can ask `conveyor-build` to update them.
